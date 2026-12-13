@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>memelium | VRM アバター</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 36 36" aria-hidden="true" class="brand">
+        <rect width="36" height="36" rx="10"/>
+        <path d="M8.5 24V12l9.5 9.5L27.5 12v12"/>
+      </svg>
+      memelium
+    </h1>
+    <div class="actions">
+    <span class="secondary">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="10" width="14" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+      </svg>
+      ブラウザ内で処理
+    </span>
+    <input type="file" id="recording" class="picker" accept=".json,application/json" aria-label="顔の座標JSON">
+    <button id="loadRecording" type="button">座標JSONを再生</button>
+    <button id="exitPlayer" type="button" hidden>再生を終了</button>
+    <button id="track" disabled type="button" class="primary">トラッキング開始</button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="アバタープレビュー" class="preview">
+      <div class="row">
+        <h2>プレビュー</h2>
+        <label class="hair"><input id="hair" type="checkbox" checked>髪の揺れ</label>
+        <button id="clean" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/>
+          </svg>
+          映像のみ表示
+        </button>
+      </div>
+      <div id="screen" data-mode="solid">
+        <img id="background" alt="" hidden>
+        <video id="cameraBackground" muted playsinline hidden></video>
+        <canvas id="avatar" width="1280" height="720" aria-label="VRM アバター映像"></canvas>
+        <div id="empty">
+          <svg viewBox="0 0 64 64" class="cube" aria-hidden="true">
+            <path d="M3 14V7h8m42 0h8v7M3 50v7h8m42 0h8v-7"/>
+            <path d="m32 9 21 11.5v23L32 55 11 43.5v-23Z"/>
+            <path d="m11 20.5 21 12 21-12M32 32.5V55"/>
+          </svg>
+          <label for="vrm" class="button primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+            </svg>
+            VRMを選択
+          </label>
+          <span>または、ここにファイルをドロップ</span>
+        </div>
+      </div>
+      <div class="row tracking">
+        <span id="trackingStatus" role="status">停止中</span>
+        <button id="center" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+          正面を合わせる
+        </button>
+      </div>
+      <div class="row file">
+        <span id="fileName">アバター未選択</span>
+        <input id="vrm" type="file" accept=".vrm" class="picker" aria-label="VRMファイルを選択">
+        <label for="vrm" class="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 19V5h6l3 3h8v4M3 19l3-7h16l-3 7H3Z"/>
+          </svg>
+          変更
+        </label>
+      </div>
+      <div class="actions model-actions">
+        <button id="saveModel" type="button" disabled>VRMを端末に保存</button>
+        <button id="deleteModel" type="button" class="quiet" disabled>保存済みVRMを削除</button>
+      </div>
+      <p id="modelStatus" role="status" class="hint"></p>
+      <p id="note" role="status"></p>
+      <p id="deviceStatus" role="status"></p>
+      <p id="storageStatus" role="status"></p>
+      <p class="secondary"><kbd>Esc</kbd> 映像のみ表示から戻る</p>
+    </section>
+    <aside aria-label="アバター設定">
+      <section id="player" hidden>
+        <div class="row"><h2>座標の再生</h2><output id="frameNumber"></output></div>
+        <p class="hint" id="playerStatus" role="status"></p>
+        <div id="playerControls" hidden>
+          <div class="row"><label for="visual">表示</label><select id="visual">
+            <option value="wire">ワイヤフレーム</option>
+            <option value="solid">3D</option>
+            <option value="overlay">3D ＋ ワイヤフレーム</option>
+          </select></div>
+          <canvas id="wire" aria-label="顔のワイヤフレーム" width="720" height="540"></canvas>
+          <canvas id="surface" aria-label="顔の立体形状" width="720" height="540" hidden></canvas>
+          <p class="hint" id="rotateHint" hidden>ドラッグで回転、ダブルクリックで元の向きに戻ります。</p>
+          <p id="values"></p>
+          <output id="elapsed" for="seek"></output>
+          <input id="seek" type="range" min="0" max="1" step="1" aria-label="再生位置">
+          <div class="row transport">
+            <button type="button" id="prev" aria-label="前のフレーム">◀</button>
+            <button type="button" id="play" class="primary">再生</button>
+            <button type="button" id="next" aria-label="次のフレーム">▶</button>
+            <select id="speed" aria-label="再生速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+          </div>
+        </div>
+      </section>
+      <section class="sources">
+        <h2>動きと入力元</h2>
+        <div class="row">
+          <label for="head">頭の動き</label>
+          <select id="head">
+            <option value="camera">カメラ</option>
+            <option value="off">オフ</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="blink">まばたき</label>
+          <select id="blink">
+            <option value="camera">カメラ</option>
+            <option value="auto">自動</option>
+            <option value="off">オフ</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="face">表情</label>
+          <select id="face">
+            <option value="camera">カメラ</option>
+            <option value="off">オフ</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="mouth">口の動き</label>
+          <select id="mouth">
+            <option value="both">カメラ ＋ マイク</option>
+            <option value="camera">カメラ</option>
+            <option value="mic">マイク（母音）</option>
+            <option value="off">オフ</option>
+          </select>
+        </div>
+        <details>
+          <summary>入力機器と口の詳細</summary>
+          <div class="row">
+            <label for="front">顔用カメラ</label>
+            <select id="front"><option value="">既定のカメラ</option></select>
+          </div>
+          <div class="row">
+            <label for="audio">音声</label>
+            <select id="audio"><option value="">既定のマイク</option></select>
+          </div>
+          <p class="hint">使用を許可すると機器名が表示されます。</p>
+          <div class="row">
+            <label for="open">口の開き</label>
+            <select id="open">
+              <option value="camera">カメラ優先</option>
+              <option value="audio">音量優先</option>
+              <option value="mix">均等</option>
+            </select>
+          </div>
+          <div class="row"><label for="ratio">母音のマイク比率</label><output id="ratioValue" for="ratio">60%</output></div>
+          <input id="ratio" type="range" min="0" max="100" value="60">
+          <div class="row"><label for="sens">マイク感度</label><output id="sensValue" for="sens">60%</output></div>
+          <input id="sens" type="range" min="0" max="100" value="60">
+        </details>
+        <details id="meshPanel">
+          <summary>顔のワイヤフレームを記録</summary>
+          <p class="hint">顔の形と動きが分かる座標を最長60秒間記録します。映像や音声は含みません。共有先にご注意ください。</p>
+          <p id="meshStatus" role="status" class="hint"></p>
+          <div class="settings">
+            <button id="meshRecord" type="button" disabled>記録開始</button>
+            <button id="meshExport" type="button" disabled>JSONを書き出す</button>
+          </div>
+          <button id="meshClear" class="quiet" type="button" disabled>記録を消去</button>
+        </details>
+      </section>
+      <section>
+        <div class="row">
+          <h2>構図</h2>
+          <button type="button" class="quiet" id="restore">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5v6h6m-6 0a8 8 0 1 1 2 7"/>
+            </svg>
+            リセット
+          </button>
+        </div>
+        <div class="row"><label for="size">拡大率</label><output id="sizeValue" for="size">100%</output></div>
+        <input id="size" type="range" min="70" max="130" value="100">
+        <div class="row"><label for="pos">上下位置</label><output id="posValue" for="pos">0%</output></div>
+        <input id="pos" type="range" min="-25" max="25" value="0">
+      </section>
+      <section>
+        <h2>映像</h2>
+        <div class="row">
+          <label for="res">解像度</label>
+          <select id="res">
+            <option value="540p">960 × 540</option>
+            <option value="720p" selected>1280 × 720</option>
+            <option value="1080p">1920 × 1080</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="mode">背景</label>
+          <select id="mode">
+            <option value="solid">単色</option>
+            <option value="image">画像</option>
+            <option value="camera">別カメラ</option>
+            <option value="alpha">透過</option>
+          </select>
+        </div>
+        <div class="row" id="colorRow">
+          <label for="color">背景色</label>
+          <input id="color" type="color" value="#b7c5e0">
+        </div>
+        <div id="photoRow" hidden>
+          <label for="photo">背景画像</label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div id="cameraRow" hidden>
+          <div class="row">
+            <label for="back">背景用カメラ</label>
+            <select id="back"><option value="">選択してください</option></select>
+          </div>
+          <p class="hint">確認中の実写もウィンドウに映ります。OBSを待機シーンに切り替えてから開始してください。</p>
+          <button id="backgroundStart" type="button">映像を確認する</button>
+          <p id="cameraStatus" class="hint" role="status"></p>
+        </div>
+      </section>
+      <section>
+        <h2>設定の管理</h2>
+        <div class="settings">
+          <button id="exp" type="button">JSON書き出し</button>
+          <button id="imp" type="button">JSON読み込み</button>
+        </div>
+        <input id="json" type="file" accept=".json,application/json" hidden>
+        <button id="defaults" type="button" class="quiet">初期設定に戻す</button>
+      </section>
+    </aside>
+  </main>
+  <dialog id="confirmCamera" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">実写の背景を確認</h2>
+    <p>この映像がアバターの背景に入ります。映したくないものがあればキャンセルしてください。</p>
+    <video id="cameraPreview" muted playsinline></video>
+    <div class="row">
+      <button id="cancelBackground" type="button" autofocus>キャンセル</button>
+      <button id="acceptBackground" type="button" class="primary">背景に使う</button>
+    </div>
+  </dialog>
+</body>
+</html>

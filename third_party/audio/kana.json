@@ -1,0 +1,279 @@
+{
+  "credit": "Hakatanoshio117117, Wikimedia Commons (public domain, PD-self).",
+  "collection": "https://commons.wikimedia.org/wiki/Category:Audio_files_of_hiragana_(set_by_Hakatanoshio117117)",
+  "preparation": "Decode to mono 16000 Hz signed 16-bit PCM. Use the second, first, then third pronunciation of each kana. For each syllable, take 1000 samples before through 6400 samples after sourceMs (inclusive), padding with zeros. Scale by 5000/peak (peak 10 ms RMS), round to nearest signed 16-bit value, and align sourceMs with startMs. Other samples are zero. startMs and endMs bound 10 ms blocks exceeding 8% peak RMS, bridging single block gaps. Boundaries are estimates of acoustic activity, not phonetic transcriptions.",
+  "sources": [
+    {
+      "roman": "a",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ja-A.oga",
+      "source": "https://commons.wikimedia.org/wiki/File:Ja-A.oga",
+      "sha256": "37d8b51acbdec5f1a4768520c4ad94a14f21f1230f33a2d7f50406ca9b32aff6"
+    },
+    {
+      "roman": "i",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Japanese_I.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_I.ogg",
+      "sha256": "39a55eee1bd2dbacbee318c7c7a4f499d905b909dcf0b3400961b1142801e9f2"
+    },
+    {
+      "roman": "u",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Japanese_U.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_U.ogg",
+      "sha256": "45abe18943e57e1d0bbe68e57a2a617f2ce917b5af44baf1e057390d292b231d"
+    },
+    {
+      "roman": "e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ja-E.oga",
+      "source": "https://commons.wikimedia.org/wiki/File:Ja-E.oga",
+      "sha256": "d529d33b371fd63b3edeb2e3be5e785d90d4fba66281be9b55076a477a3ee297"
+    },
+    {
+      "roman": "o",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Japanese_O.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_O.ogg",
+      "sha256": "daafc582b17287df5707038bdd08e43754e44c03b08b723e2afa81015155c198"
+    },
+    {
+      "roman": "pa",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Japanese_pa.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_pa.ogg",
+      "sha256": "b165df8ec784874d756ec785f5adcf40e42ec2ba1125462ad219a93a840f307e"
+    },
+    {
+      "roman": "pi",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Japanese_pi.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_pi.ogg",
+      "sha256": "c32005abf81775d6a6fb1245f4cb92624773f6f5d087648cd426e08ed12d920b"
+    },
+    {
+      "roman": "pu",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Japanese_pu.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_pu.ogg",
+      "sha256": "16e8fba8c306f9d3678022dfd7f8bc11d15dbd0884df83ab2e816c82672762e7"
+    },
+    {
+      "roman": "pe",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Japanese_pe.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_pe.ogg",
+      "sha256": "b1e0fe4be1623cb83fc780b90ef87dfc57c2a8f1858bfb978a37a61e7058c7c1"
+    },
+    {
+      "roman": "po",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Japanese_po.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_po.ogg",
+      "sha256": "fde2542b0830a13e7bed440798528adefb42bf71a1171a6f85c923e2c0f939d3"
+    }
+  ],
+  "events": [
+    {
+      "roman": "a",
+      "startMs": 150,
+      "endMs": 240,
+      "sourceMs": 1130,
+      "peak": 2347.298690782662
+    },
+    {
+      "roman": "i",
+      "startMs": 750,
+      "endMs": 840,
+      "sourceMs": 1010,
+      "peak": 1579.4142961078958
+    },
+    {
+      "roman": "u",
+      "startMs": 1350,
+      "endMs": 1440,
+      "sourceMs": 1010,
+      "peak": 1517.504678740728
+    },
+    {
+      "roman": "e",
+      "startMs": 1950,
+      "endMs": 2050,
+      "sourceMs": 1080,
+      "peak": 1791.7835335916
+    },
+    {
+      "roman": "o",
+      "startMs": 2550,
+      "endMs": 2670,
+      "sourceMs": 1020,
+      "peak": 1757.3120134170824
+    },
+    {
+      "roman": "pa",
+      "startMs": 3150,
+      "endMs": 3340,
+      "sourceMs": 1670,
+      "peak": 5607.344783295388
+    },
+    {
+      "roman": "pi",
+      "startMs": 3750,
+      "endMs": 3890,
+      "sourceMs": 1270,
+      "peak": 6187.508646963655
+    },
+    {
+      "roman": "pu",
+      "startMs": 4350,
+      "endMs": 4530,
+      "sourceMs": 1550,
+      "peak": 4994.909974789335
+    },
+    {
+      "roman": "pe",
+      "startMs": 4950,
+      "endMs": 5120,
+      "sourceMs": 1650,
+      "peak": 5241.0007620205515
+    },
+    {
+      "roman": "po",
+      "startMs": 5550,
+      "endMs": 5730,
+      "sourceMs": 1410,
+      "peak": 6800.115892854327
+    },
+    {
+      "roman": "a",
+      "startMs": 6150,
+      "endMs": 6240,
+      "sourceMs": 140,
+      "peak": 2362.9319525750207
+    },
+    {
+      "roman": "i",
+      "startMs": 6750,
+      "endMs": 6860,
+      "sourceMs": 10,
+      "peak": 1529.3461613545835
+    },
+    {
+      "roman": "u",
+      "startMs": 7350,
+      "endMs": 7470,
+      "sourceMs": 10,
+      "peak": 1538.1461629994726
+    },
+    {
+      "roman": "e",
+      "startMs": 7950,
+      "endMs": 8040,
+      "sourceMs": 80,
+      "peak": 1861.8141841360002
+    },
+    {
+      "roman": "o",
+      "startMs": 8550,
+      "endMs": 8650,
+      "sourceMs": 20,
+      "peak": 1748.2380880475062
+    },
+    {
+      "roman": "pa",
+      "startMs": 9150,
+      "endMs": 9310,
+      "sourceMs": 530,
+      "peak": 5843.695890123818
+    },
+    {
+      "roman": "pi",
+      "startMs": 9750,
+      "endMs": 9930,
+      "sourceMs": 170,
+      "peak": 6597.86987168965
+    },
+    {
+      "roman": "pu",
+      "startMs": 10350,
+      "endMs": 10520,
+      "sourceMs": 420,
+      "peak": 5091.488701131527
+    },
+    {
+      "roman": "pe",
+      "startMs": 10950,
+      "endMs": 11130,
+      "sourceMs": 500,
+      "peak": 5621.360549835777
+    },
+    {
+      "roman": "po",
+      "startMs": 11550,
+      "endMs": 11740,
+      "sourceMs": 300,
+      "peak": 6350.696595649961
+    },
+    {
+      "roman": "a",
+      "startMs": 12150,
+      "endMs": 12230,
+      "sourceMs": 2130,
+      "peak": 2687.08192213226
+    },
+    {
+      "roman": "i",
+      "startMs": 12750,
+      "endMs": 12830,
+      "sourceMs": 2010,
+      "peak": 1509.737247420888
+    },
+    {
+      "roman": "u",
+      "startMs": 13350,
+      "endMs": 13430,
+      "sourceMs": 2010,
+      "peak": 1516.5884041162915
+    },
+    {
+      "roman": "e",
+      "startMs": 13950,
+      "endMs": 14030,
+      "sourceMs": 2080,
+      "peak": 1761.066752354947
+    },
+    {
+      "roman": "o",
+      "startMs": 14550,
+      "endMs": 14660,
+      "sourceMs": 2020,
+      "peak": 1847.746206531081
+    },
+    {
+      "roman": "pa",
+      "startMs": 15150,
+      "endMs": 15350,
+      "sourceMs": 2750,
+      "peak": 5193.236183368709
+    },
+    {
+      "roman": "pi",
+      "startMs": 15750,
+      "endMs": 15940,
+      "sourceMs": 2370,
+      "peak": 6043.373159399475
+    },
+    {
+      "roman": "pu",
+      "startMs": 16350,
+      "endMs": 16480,
+      "sourceMs": 2660,
+      "peak": 4839.128862073214
+    },
+    {
+      "roman": "pe",
+      "startMs": 16950,
+      "endMs": 17110,
+      "sourceMs": 2760,
+      "peak": 5048.582516409928
+    },
+    {
+      "roman": "po",
+      "startMs": 17550,
+      "endMs": 17730,
+      "sourceMs": 2530,
+      "peak": 6553.129999759657
+    }
+  ]
+}

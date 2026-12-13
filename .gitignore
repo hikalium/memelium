@@ -1,0 +1,12 @@
+node_modules/
+dist/
+experiments/
+*.[vV][rR][mM]
+*.[gG][lL][bB]
+*.[gG][lL][tT][fF]
+memelium-face*.json
+*.mp4
+*.webm
+.env*
+third_party/mediapipe/
+third_party/litert/

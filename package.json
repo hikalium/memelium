@@ -1,0 +1,34 @@
+{
+  "name": "memelium",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit && node tools/check-docs.mjs && npm test",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build": "npm run check && vite build --base ./",
+    "preview": "vite preview",
+    "test:browser": "node tests/browser.mjs",
+    "predev": "node tools/prepare-vendor.mjs",
+    "prebuild": "node tools/prepare-vendor.mjs",
+    "postbuild": "node tests/distribution.mjs",
+    "test:tracking": "node tests/browser-tracking.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@litertjs/core": "2.6.0",
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "@pixiv/three-vrm": "~3.4.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "~0.180.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "license": "MIT"
+}

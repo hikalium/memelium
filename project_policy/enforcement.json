@@ -1,0 +1,276 @@
+{
+  "729999c7-c0b7-45a4-8782-b69360b79772": {
+    "file": "policy/must/a-failing-check-must-be-fixed-whether-or-not-it-is-yours.md",
+    "review": true
+  },
+  "0c669784-f5a2-46be-8cf1-eaeaa283edd2": {
+    "file": "policy/must/a-policy-is-written-by-the-recorded-procedure.md",
+    "review": true,
+    "procedure": "policy/README.md"
+  },
+  "2992239a-b405-4f9b-8b71-ee9aef129b86": {
+    "file": "policy/must/a-policy-rests-on-its-reason.md",
+    "review": true
+  },
+  "7b2af2be-05d4-47fa-8c20-ba48537e4106": {
+    "file": "policy/must/a-policy-states-only-what-is-true-whenever-it-is-read.md",
+    "review": true
+  },
+  "33f9b9d0-fe2d-4199-a8b8-e3a90c3e67e7": {
+    "file": "policy/must/ask-for-a-ruling-with-the-question-tool.md",
+    "review": true
+  },
+  "590ee0aa-a47b-4e99-96cc-acb187343617": {
+    "file": "policy/must/consult-policy-before-acting.md",
+    "review": true
+  },
+  "9fe3498f-9b37-4ac0-b1f5-0498ef04d7c1": {
+    "file": "policy/must/delete-superseded-docs.md",
+    "review": true
+  },
+  "cc26dcfb-b6ea-420c-9a37-e63f3006f4fb": {
+    "file": "policy/must/docs-design-plan-split.md",
+    "review": true,
+    "check": "tools/check-docs.mjs"
+  },
+  "cd3cc696-6132-4197-a2e5-ee55ea79b3b9": {
+    "file": "policy/must/generalize-a-rule-before-adding-a-special-case.md",
+    "review": true
+  },
+  "9e9ced23-cd12-470d-99fe-48abfddbced1": {
+    "file": "policy/must/keep-code-details-in-code.md",
+    "review": true
+  },
+  "e302c1a4-fe31-4d35-a5f6-05b61b81fc4a": {
+    "file": "policy/must/keep-core-content-whole-in-ui.md",
+    "review": true
+  },
+  "e4fce6d6-7156-4bed-89c3-c16ed4a5560f": {
+    "file": "policy/must/logs-are-recorded-literally.md",
+    "review": true
+  },
+  "b6db66e9-e37c-4545-bcdd-3b5f0eaf7d6a": {
+    "file": "policy/must/mandatory-timeout.md",
+    "review": true
+  },
+  "efec4b7f-313c-45d6-886b-b821447138ba": {
+    "file": "policy/must/marker-text-is-defined-by-a-constant-in-code.md",
+    "review": true
+  },
+  "d981fa8a-3276-47f2-a184-f805af354bee": {
+    "file": "policy/must/never-rewrite-history-others-hold.md",
+    "review": true
+  },
+  "752aebe8-b627-4844-9788-bda56eb83f71": {
+    "file": "policy/must/no-markdown-emphasis.md",
+    "review": true
+  },
+  "58b167c4-cbee-4150-83f8-5854349385ff": {
+    "file": "policy/must/no-opaque-jargon-churn.md",
+    "review": true
+  },
+  "1c57723a-675a-4713-bc76-959bb1e30e6b": {
+    "file": "policy/must/no-silent-discard-of-model-output.md",
+    "review": true
+  },
+  "42cfc211-5c2b-465f-860e-03d9194e27c1": {
+    "file": "policy/must/no-silent-error-swallowing.md",
+    "review": true
+  },
+  "f27ddaf1-4502-4025-840d-8fcc2e49da5f": {
+    "file": "policy/must/no-unexplained-abbreviations.md",
+    "review": true
+  },
+  "3ea71b90-a6b8-4776-b5c1-c8329c4c6078": {
+    "file": "policy/must/no-unnamed-tuples-of-four-or-more.md",
+    "review": true
+  },
+  "4d6f3916-ec4c-45fa-95f1-44d1329d75f5": {
+    "file": "policy/must/parse-only-the-format-you-asked-for.md",
+    "review": true
+  },
+  "4b76076d-c425-499f-b4ed-8cff79250ebd": {
+    "file": "policy/must/preserve-user-state-during-background-rendering.md",
+    "review": true
+  },
+  "d4ba397a-e363-4890-a95f-025c6b764820": {
+    "file": "policy/must/record-reusable-rulings-and-findings-in-the-repository.md",
+    "review": true
+  },
+  "b38a7a70-4343-44a5-8f40-c7fc9c6e0d87": {
+    "file": "policy/must/secret-no-delegation.md",
+    "review": true
+  },
+  "a9a973bb-1d21-490a-ab9a-4184a09b08fc": {
+    "file": "policy/must/stage-commits-by-explicit-path.md",
+    "review": true
+  },
+  "2d229898-5495-4035-a6a5-67be3463e56f": {
+    "file": "policy/must/sudo-and-policy-authority.md",
+    "review": true
+  },
+  "4418f586-cc82-4d01-9c20-cf798e83145e": {
+    "file": "policy/must/truncate-only-by-ruling.md",
+    "review": true
+  },
+  "b5b2ec75-ce28-4770-913a-c351945fca9f": {
+    "file": "policy/must/update-tests-with-contract.md",
+    "review": true
+  },
+  "7fe51f6c-b979-45b3-af36-30731899172e": {
+    "file": "policy/should/a-field-is-resolved-by-one-rule.md",
+    "review": true
+  },
+  "62e817a8-8db9-43ca-99ad-6b81b1f55bd0": {
+    "file": "policy/should/a-ruling-question-carries-its-own-material.md",
+    "review": true
+  },
+  "5c04ed58-ab04-413a-aebb-a7b5a8c2df3f": {
+    "file": "policy/should/attribute-the-cost-before-optimizing.md",
+    "review": true
+  },
+  "5b45b185-fcc4-4f98-8af3-7a844c696187": {
+    "file": "policy/should/check-the-channel-before-claiming-absence.md",
+    "review": true
+  },
+  "25d130be-f5d9-47aa-a4f4-34ada9956889": {
+    "file": "policy/should/checked-in-text-stays-in-a-ruled-character-set.md",
+    "review": true
+  },
+  "e7716dc7-81ef-4e1a-a284-36cb4356614c": {
+    "file": "policy/should/commit-before-large-changes.md",
+    "review": true
+  },
+  "54763784-8cec-401c-a9ce-bf8f07c46f99": {
+    "file": "policy/should/consult-specs-via-knowledge.md",
+    "review": true
+  },
+  "c0de451c-51ae-4f0c-99a4-410850b60c90": {
+    "file": "policy/should/cross-task-separation-by-construction.md",
+    "review": true
+  },
+  "a7a2e027-0116-4944-868f-8894958ee7d8": {
+    "file": "policy/should/diagnose-by-isolation.md",
+    "review": true
+  },
+  "7a48bdb2-2dde-4a17-b2a1-a51fbe19a059": {
+    "file": "policy/should/diagnose-llm-errors-as-missing-context.md",
+    "review": true
+  },
+  "bcdf2c79-9dc3-4a36-95cf-5ce5e6e83548": {
+    "file": "policy/should/dont-guess-write-tests.md",
+    "review": true
+  },
+  "c82fdaa7-1192-44db-8451-cf3d0ec571e6": {
+    "file": "policy/should/editing-sessions-own-separate-worktrees.md",
+    "review": true
+  },
+  "847b99e6-d6ea-448e-800d-d912271f7440": {
+    "file": "policy/should/externalize-embedded-assets.md",
+    "review": true
+  },
+  "a0d42534-3eb7-4583-9cb9-a2320c26a3d1": {
+    "file": "policy/should/gate-verdicts-need-explicit-exit-codes.md",
+    "review": true
+  },
+  "888a5816-1a61-443e-820a-58dbc5aa60b9": {
+    "file": "policy/should/immediate-usability-no-startup-gates.md",
+    "review": true
+  },
+  "a15d6d7c-8a22-47f0-a840-157124790c44": {
+    "file": "policy/should/import-from-defining-module.md",
+    "review": true
+  },
+  "b8e64b28-b7d8-4a34-9f9d-51e0b6142575": {
+    "file": "policy/should/japanese-prose-style.md",
+    "review": true
+  },
+  "c575cbf5-cc31-4bee-806a-528914b11224": {
+    "file": "policy/should/layout-pressure-does-not-hide-controls.md",
+    "review": true
+  },
+  "09ecebe1-7fab-46af-b8ce-739ab2ac9a1c": {
+    "file": "policy/should/measure-window-preconditions-before-the-window.md",
+    "review": true
+  },
+  "dd36234e-3ef3-4e0e-b5a2-6aa37e35cdf1": {
+    "file": "policy/should/new-state-is-the-last-resort.md",
+    "review": true
+  },
+  "807ea0c4-62f9-44f7-8e06-63a0579b0268": {
+    "file": "policy/should/no-all-caps-emphasis-in-prompts.md",
+    "review": true
+  },
+  "26de0c72-854f-496d-a280-187f805804f0": {
+    "file": "policy/should/no-unjustified-waits.md",
+    "review": true
+  },
+  "30abd172-fa2c-4cfd-b360-8b47852aeb15": {
+    "file": "policy/should/noticed-defects-get-an-owner.md",
+    "review": true
+  },
+  "8f7919e9-b313-4b76-8cf9-6038ab39d979": {
+    "file": "policy/should/observation-is-for-action.md",
+    "review": true
+  },
+  "cd2e1de9-ffe4-4915-8106-f274647c3b59": {
+    "file": "policy/should/one-implementation-per-judgement.md",
+    "review": true
+  },
+  "ad87ba62-ff51-4ab6-9fe4-812e551359a8": {
+    "file": "policy/should/operator-background-tasks-bounded.md",
+    "review": true
+  },
+  "6fcab5d2-cb47-4785-9f59-10aaa88568d6": {
+    "file": "policy/should/probe-with-the-request-the-production-caller-builds.md",
+    "review": true
+  },
+  "dc51afe9-5766-44fa-87ed-170ea49f7d85": {
+    "file": "policy/should/prove-a-new-test-by-restoring-the-defect.md",
+    "review": true
+  },
+  "fd25695f-ed33-428a-8f8a-9269826428f9": {
+    "file": "policy/should/read-logs-through-the-command-not-the-files.md",
+    "review": true
+  },
+  "594cda8b-b440-4ddf-9dbc-92e58b1fa32d": {
+    "file": "policy/should/reference-by-stable-identifier.md",
+    "review": true
+  },
+  "2a5a765b-bbd4-4f20-af16-9cf7fbbac876": {
+    "file": "policy/should/reset-by-listing-what-survives.md",
+    "review": true
+  },
+  "ae1bcf35-3f3e-4631-9073-d70b7f7eff2a": {
+    "file": "policy/should/reviewers-are-grounded-not-adversarial.md",
+    "review": true
+  },
+  "c24cf7c5-7971-4c38-af6e-050de0f676ba": {
+    "file": "policy/should/rust-first.md",
+    "review": true
+  },
+  "1396fcd5-fec0-4bb5-997d-fde4d43d10ae": {
+    "file": "policy/should/state-gauge-vs-event-log.md",
+    "review": true
+  },
+  "284c264c-901b-4a59-a7c4-d2d3e12b13ce": {
+    "file": "policy/should/store-a-ledger-with-the-work-it-records.md",
+    "review": true
+  },
+  "7cd67eb9-4848-43d5-ad81-60d74988f133": {
+    "file": "policy/should/suspect-the-prompt-before-the-model.md",
+    "review": true
+  },
+  "9b8d9c9b-b173-4ac1-b81b-4ec78e94679b": {
+    "file": "policy/should/text-a-program-emits-is-english-ascii.md",
+    "review": true
+  },
+  "3c9b12d0-b370-4b0d-bd8c-7f597ffb3749": {
+    "file": "policy/should/verify-config-by-observed-effect.md",
+    "review": true
+  },
+  "c40d7915-75e6-46d4-809b-cc5d5dee6b38": {
+    "file": "policy/should/what-makes-a-good-test.md",
+    "review": true
+  }
+}
