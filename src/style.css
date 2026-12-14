@@ -234,3 +234,6 @@ body.clean { background: transparent; overflow: hidden; }
   header .actions { gap: 6px; }
   header button { padding: 9px 10px; font-size: 13px; }
 }
+
+#installApp { margin-top: 12px; }
+#offlineStatus[data-ready] { color: var(--mint); }

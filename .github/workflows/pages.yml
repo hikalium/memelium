@@ -26,6 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: memelium-dist
+          path: dist/
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

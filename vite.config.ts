@@ -33,7 +33,7 @@ const contentTypes: Record<string, string> = {
 
 export default defineConfig({
   base: './',
-  publicDir: false,
+  publicDir: "pwa",
   optimizeDeps: { entries: ['index.html'] },
   plugins: [{
     name: 'isolated-runtime',

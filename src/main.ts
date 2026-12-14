@@ -1,3 +1,4 @@
+import { setupInstall } from './install'
 import { tracker } from './tracker'
 import { ModelChanged, readModel, saveModel, deleteModel } from './model-store'
 import { defaults, maxBytes, parseSettings, storageKey, type Settings } from './settings'
@@ -306,3 +307,5 @@ input('recording').onchange=()=>{
   input('recording').value=''
   if (file) void openPlayer(file)
 }
+
+setupInstall()

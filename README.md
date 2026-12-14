@@ -12,7 +12,15 @@ memelium は、カメラとマイクを使って VRM アバターを動かすブ
 - VRM の端末保存、設定の自動保存と JSON での入出力
 - 顔の座標の記録と JSON からの再生
 
-## セットアップ
+## インストールとオフライン利用
+
+1. オンラインで [memelium](https://hikalium.github.io/memelium/) を開き、設定欄の「アプリ」に「オフライン使用可」と表示されるまで待ちます。
+2. 「アプリをインストール」またはブラウザのインストールメニューを選びます。iPhone・iPad では Safari の共有メニューから「ホーム画面に追加」を選びます。
+3. インストールしたアプリをオンラインで一度開き、「オフライン使用可」を確認します。次回からは通信なしで顔追跡、音声解析、座標 JSON の再生ができます。
+
+「VRMを端末に保存」を押すと、次回起動時に同じアバターを読み込みます。
+
+## 開発環境のセットアップ
 
 Node.js 22.18 以上と npm が必要です。
 
@@ -48,7 +56,9 @@ npm run build
 
 型検査、文書検査、単体テストを実行し、配信用ファイルを `dist/` に生成します。`dist/` の中身を GitHub Pages などの HTTPS サーバーに配置してください。サブディレクトリにも配置できます。
 
-GitHub Pages では「Settings」→「Pages」→「Source」で「GitHub Actions」を選びます。main への push ごとにビルドし、`dist/` の中身だけを公開します。
+顔追跡と座標再生のモデル、JavaScript、WASM、アイコンはすべて `dist/` に含まれます。ローカルで配信を確認するには `npm run preview` を実行します。
+
+GitHub Pages では「Settings」→「Pages」→「Source」で「GitHub Actions」を選びます。main への push ごとにビルドし、`dist/` の中身だけを公開します。[Actions](https://github.com/hikalium/memelium/actions/workflows/pages.yml) の実行結果から配信用 ZIP（`memelium-dist`）も取得できます。
 
 ## ライセンス
 

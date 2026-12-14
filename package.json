@@ -4,14 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "tsc --noEmit && node tools/check-docs.mjs && npm test",
+    "check": "tsc --noEmit && tsc -p worker --noEmit && node tools/check-docs.mjs && npm test",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "build": "npm run check && vite build --base ./",
     "preview": "vite preview",
     "test:browser": "node tests/browser.mjs",
     "predev": "node tools/prepare-vendor.mjs",
     "prebuild": "node tools/prepare-vendor.mjs",
-    "postbuild": "node tests/distribution.mjs",
+    "postbuild": "tsc -p worker && node tools/build-worker.mjs && node tests/distribution.mjs",
+    "test:offline": "node tests/browser-offline.mjs",
     "test:tracking": "node tests/browser-tracking.mjs"
   },
   "engines": {

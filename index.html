@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101215">
   <title>memelium | VRM アバター</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="stylesheet" href="./src/style.css">
   <script type="module" src="./src/main.ts"></script>
 </head>
@@ -244,6 +247,12 @@
         </div>
         <input id="json" type="file" accept=".json,application/json" hidden>
         <button id="defaults" type="button" class="quiet">初期設定に戻す</button>
+      </section>
+      <section id="appInstall" hidden>
+        <h2>アプリ</h2>
+        <p id="offlineStatus" class="hint" role="status">オフライン用に準備中…</p>
+        <button id="installApp" type="button" hidden>アプリをインストール</button>
+        <p id="installHint" class="hint" hidden></p>
       </section>
     </aside>
   </main>
