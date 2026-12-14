@@ -5,6 +5,10 @@ import assert from 'node:assert/strict'
 const files=globSync('dist/**/*',{withFileTypes:true}).filter(f=>f.isFile()).map(f=>f.parentPath+'/'+f.name)
 const sizes=new Map(files.map(f=>[f,gzipSync(readFileSync(f)).length]))
 const index=readFileSync('dist/index.html','utf8')
+// Static hosts serve .ts as MPEG transport streams. Only publish built modules.
+const modules=Array.from(index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),m=>m[1])
+assert(modules.length>0,'Missing JavaScript entry point')
+for(const url of modules) assert.match(url,/^\.\/assets\/[^/]+\.js$/)
 const entry=['dist/index.html']
 for(const [,url] of index.matchAll(/(?:href|src)="([^"]+)"/g)) {
   assert(url.startsWith('./'),url)

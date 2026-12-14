@@ -2,6 +2,8 @@
 
 memelium は、カメラとマイクを使って VRM アバターを動かすブラウザアプリです。肩から上の映像を OBS Studio に取り込み、配信やビデオ通話に使えます。顔の追跡と音声の解析はブラウザ内で行います。
 
+[memelium を開く](https://hikalium.github.io/memelium/)
+
 ## 主な機能
 
 - 頭の動き、視線、まばたき、表情の追跡
@@ -45,6 +47,8 @@ npm run build
 ```
 
 型検査、文書検査、単体テストを実行し、配信用ファイルを `dist/` に生成します。`dist/` の中身を GitHub Pages などの HTTPS サーバーに配置してください。サブディレクトリにも配置できます。
+
+GitHub Pages では「Settings」→「Pages」→「Source」で「GitHub Actions」を選びます。main への push ごとにビルドし、`dist/` の中身だけを公開します。
 
 ## ライセンス
 
