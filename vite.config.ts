@@ -34,6 +34,17 @@ const contentTypes: Record<string, string> = {
 export default defineConfig({
   base: './',
   publicDir: "pwa",
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep the shared scene graph and math separate from the WebGL renderer.
+        manualChunks(id) {
+          if (id.endsWith('/three/build/three.core.js')) return 'three-core'
+        },
+        onlyExplicitManualChunks: true,
+      },
+    },
+  },
   optimizeDeps: { entries: ['index.html'] },
   plugins: [{
     name: 'isolated-runtime',
