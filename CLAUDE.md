@@ -43,3 +43,9 @@ npm run test:tracking -- /path/to/astronaut.png /path/to/avatar.vrm で模擬入
 座標再生はビルド後に CHROMIUM を指定して node tests/browser-player.mjs /path/to/recording.json /path/to/avatar.vrm で検査する。全顔の記録と復元画像は個人の顔の特徴を含むため、テスト用の原本はリポジトリの外に置く。
 
 提供モデルの口と髪は node tests/model-expressions.mjs /path/to/avatar.vrm と node tests/model-hair.mjs /path/to/avatar.vrm で検査する。頂点番号やボーン構成はこのモデルに固有である。
+
+## 配信の確認
+
+GitHub Pages の配信元は GitHub Actions にする。モジュールの MIME 型が video/mp2t なら、公開 HTML の script が src/main.ts を参照していないか調べる。配信する dist/index.html は assets 以下の JavaScript を参照する。配信元を切り替えたときは旧ジョブの終了後に公開 URL を確認し、旧 HTML が配信されていれば新しいワークフローを再実行する。
+
+ビルド後に CHROMIUM を指定し、npm run test:offline -- /path/to/avatar.vrm /path/to/astronaut.png を実行する。初回の保存後にサーバーを止め、同じプロファイルでブラウザを再起動して配信ファイルの内容と VRM 表示を確認する。画像を指定すると模擬入力で顔追跡、音声解析、記録と再生も検査する。
