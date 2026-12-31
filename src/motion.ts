@@ -14,6 +14,13 @@ const clamp = (x:number, limit=1) => Math.max(-limit,Math.min(limit,x))
 const mix = (a:number,b:number,t:number) => a+(b-a)*t
 const limits = { yaw: Math.PI/4, pitch: Math.PI*25/180, roll: Math.PI/6, x:.55,y:.42,z:.7 }
 const axes = Object.keys(limits) as (keyof typeof limits)[]
+// A detected face drives the avatar until the next report replaces it. A short
+// age limit alternates between the face and the neutral pose once reports are
+// further apart than the limit, and the avatar trembles. A value is up to two
+// detector latencies old, so this limit holds the pose up to 500 ms of latency.
+const stalledMs = 1000
+// One report without a face is a flicker of the detector. Two mean it has left.
+const lostReports = 2
 
 // Keep voice shape and aperture independent. A silent or unreliable vowel must
 // not pull a visible mouth toward a default vowel.
@@ -60,6 +67,7 @@ export class Motion {
   private face:Face|null=null
   private audio:Voice|null=null
   private videoTime=-Infinity
+  private misses=0
   private audioTime=-Infinity
   private last=-Infinity
   private nextBlink=-Infinity
@@ -67,6 +75,7 @@ export class Motion {
   private result?: (ok:boolean)=>void
 
   setFace(face:Face|null, ms:number) {
+    this.misses=face ? 0 : this.misses+1
     if (!face) return
     if (face.iris) {
       this.centerIris??=face.iris
@@ -90,12 +99,18 @@ export class Motion {
     if(kind==='audio') this.audio=null
     else {
       this.face=null
+      this.misses=0
       this.centerIris=undefined
       this.lastIris=-Infinity
       this.origin=undefined
       this.calibration=undefined
       this.result=undefined
     }
+  }
+  /** Age of the camera value in use, or null when none is fresh enough. */
+  faceAge(ms:number):number|null {
+    const age=ms-this.videoTime
+    return this.face && this.misses<lostReports && age<=stalledMs ? age : null
   }
   sample(s:Settings,ms:number):Pose {
     const dt=Math.max(0,ms-this.last)
@@ -119,7 +134,7 @@ export class Motion {
     }
     if(ms>this.nextBlink+180) this.nextBlink=ms+3000+4000*Math.random()
     const blink=Math.max(0,1-Math.abs(ms-this.nextBlink-90)/90)
-    const face=ms-this.videoTime<=150 ? this.face : null
+    const face=this.faceAge(ms)===null ? null : this.face
     const audio=ms-this.audioTime<=150 ? this.audio : null
     const p=target(s,face,audio,this.origin??neutral(),blink)
     const old=this.pose

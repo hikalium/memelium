@@ -4,6 +4,7 @@ import { setupDevices } from './devices'
 import { startFace } from './face'
 import { meshRecorder } from './mesh-recorder'
 import { startAudio } from './audio'
+import { Diagnostics } from './diagnostics'
 
 type Kind = 'video' | 'audio'
 type Source = { status: string, failed?:boolean, stream?:MediaStream, release?:()=>void }
@@ -20,6 +21,23 @@ export function tracker(get:()=>Settings, restoreSolid:()=>void) {
   let running=false
   let motion=new Motion()
   let message=''
+  const diagnostics=new Diagnostics()
+  const started=new Date().toISOString()
+  const exportLog=document.querySelector<HTMLButtonElement>('#diagnosticsExport')!
+  exportLog.onclick=()=>{
+    const now=performance.now()
+    const log=diagnostics.report({
+      exportedAt:new Date().toISOString(), pageStartedAt:started, nowMs:Math.round(now),
+      userAgent:navigator.userAgent, processors:navigator.hardwareConcurrency,
+      visibility:document.visibilityState, running, settings:get(),
+      sources:Object.fromEntries(Object.entries(slots).map(([kind,slot])=>[kind,slot.status])),
+    })
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:'application/json'}))
+    link.download='memelium-diagnostics.json'
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+  }
   function refresh() {
     track.textContent=running?'トラッキング停止':'トラッキング開始'
     recorder.camera(!!slots.video?.release)
@@ -77,6 +95,7 @@ export function tracker(get:()=>Settings, restoreSolid:()=>void) {
       const release=video ? await startFace(stream,(f,captured)=>{
         if (!current()) return
         motion.setFace(f,captured)
+        diagnostics.detection(captured,performance.now(),f)
         slot.status=f?'顔を検出':'顔を探しています'
         refresh()
       },fail,recorder.sink) : await startAudio(stream,a=>{
@@ -127,5 +146,10 @@ export function tracker(get:()=>Settings, restoreSolid:()=>void) {
     })
   }
   return { sync, stop, reset:()=>{stop();devices.reset()},
-    pose:(now:number)=>running?motion.sample(get(),now):neutral() }
+    pose:(now:number)=>{
+      if (!running) return neutral()
+      const pose=motion.sample(get(),now)
+      diagnostics.frame(now,pose,motion.faceAge(now))
+      return pose
+    } }
 }

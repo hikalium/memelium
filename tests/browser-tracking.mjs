@@ -130,6 +130,28 @@ try {
   assert(await page.isDisabled('#meshExport'))
   await page.click('#meshRecord')
   await recorded()
+  await page.click('#diagnosticsPanel summary')
+  const logged = page.waitForEvent('download')
+  await page.click('#diagnosticsExport')
+  const logFile = await logged
+  assert.equal(logFile.suggestedFilename(), 'memelium-diagnostics.json')
+  const log = JSON.parse(await readFile(await logFile.path(),'utf8'))
+  assert.equal(log.format,'memelium-diagnostics-v1')
+  assert.equal(log.running,true)
+  assert.equal(log.settings.res,'540p')
+  assert.equal(log.sources.video,'顔を検出')
+  assert(log.detections.length >= 2 && log.frames.length >= 1 && log.minutes.length >= 1)
+  for (const row of log.detections) {
+    assert.equal(row.length,log.detectionColumns.length)
+    assert(row.every(Number.isFinite) && row[1] > 0)
+  }
+  for (const row of log.frames) {
+    assert.equal(row.length,log.frameColumns.length)
+    assert(row.every(Number.isFinite))
+  }
+  assert(log.detections.some(row => row[2] === 1), 'The log should contain a detected face')
+  assert(log.frames.some(row => row[1] >= 0), 'A rendered frame should use the detected face')
+  assert(!JSON.stringify(log).includes('points'))
   await page.selectOption('#head', 'off')
   assert(await page.isEnabled('#center'))
   await page.click('#center')
